@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "env": {},
+  "functions": {
+    "api/**/*.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/profile-main/(.*)",
+      "dest": "/profile-main/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/profile-main/index.htm"
+    }
+  ]
+}
